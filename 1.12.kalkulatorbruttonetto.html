@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator kwoty netto</title>
+</head>
+<style>
+    body {
+        background-color: lightblue;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 100px;
+    }
+
+    h1 {
+        color: darkblue;
+    }
+
+    input[type="number"] {
+        width: 200px;
+        padding: 10px;
+        border: 1px solid gray;
+        border-radius: 5px;
+        font-size: 18px;
+    }
+
+    input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin: 10px;
+    }
+
+    button {
+        background-color: royalblue;
+        color: white;
+        padding: 12px 40px;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: darkblue;
+    }
+
+    #wynik {
+        color: green;
+        font-size: 25px;
+        font-weight: bold;
+    }
+</style>
+<body>
+
+    <h1>Kalkulator kwoty netto</h1>
+
+    <label>Podaj kwotę brutto:</label>
+    <input type="number" id="kwota" min="0">
+    <br><br>
+
+    <input type="checkbox" id="dochodowy">
+    Podatek dochodowy 12%
+    <br>
+
+    <input type="checkbox" id="zdrowotne">
+    Składka zdrowotna 9%
+    <br>
+
+    <input type="checkbox" id="vat">
+    VAT 23%
+    <br><br>
+
+    <button onclick="oblicz()">Oblicz</button>
+
+    <p id="wynik"></p>
+
+    <script>
+        function oblicz() {
+            let kwota = Number(document.getElementById("kwota").value);
+
+            if (document.getElementById("vat").checked) {
+                kwota = kwota / 1.23;
+            }
+
+            let netto = kwota;
+
+            if (document.getElementById("dochodowy").checked) {
+                netto = netto - kwota * 0.12;
+            }
+
+            if (document.getElementById("zdrowotne").checked) {
+                netto = netto - kwota * 0.09;
+            }
+
+            document.getElementById("wynik").innerHTML =
+                "Kwota netto: " + netto.toFixed(2) + " zł";
+        }
+    </script>
+
+</body>
+</html>
